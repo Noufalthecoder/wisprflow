@@ -1,0 +1,11 @@
+services:
+  awaaz-suraksha:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # Optional: set this to enable an LLM-backed hazard extractor later.
+      # The app runs fully without it using the built-in rule-based extractor.
+      - LLM_API_KEY=${LLM_API_KEY:-}
+    restart: unless-stopped

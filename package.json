@@ -1,0 +1,15 @@
+{
+  "name": "awaaz-suraksha",
+  "version": "0.1.0",
+  "description": "Voice-first hazard reporting for blue-collar workers in India",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

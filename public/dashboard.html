@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Awaaz Suraksha — Safety Officer</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dash-shell">
+    <div class="top-nav">
+      <a href="index.html">Worker</a>
+      <a href="dashboard.html" class="active">Safety officer</a>
+    </div>
+
+    <div class="dash-header">
+      <h1>Site hazard feed</h1>
+      <span id="reportCount" class="report-time">0 reports</span>
+    </div>
+
+    <div id="patternRow" class="pattern-row"></div>
+
+    <div id="reportList" class="report-list">
+      <div class="empty-state">No reports yet — have a worker tap the mic on the Worker screen.</div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

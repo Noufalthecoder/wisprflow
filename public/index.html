@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Awaaz Suraksha — Worker</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-nav">
+      <a href="index.html" class="active">Worker</a>
+      <a href="dashboard.html">Safety officer</a>
+    </div>
+
+    <div class="brand">
+      <div class="dot"></div>
+      <h1>Awaaz Suraksha</h1>
+    </div>
+    <p class="subtitle">Press the button. Say what you see. That's it.</p>
+
+    <div class="mic-wrap">
+      <button id="micButton" class="mic-button" aria-label="Press and speak">🎙️</button>
+      <p id="statusLine" class="status-line">Tap to report a hazard</p>
+
+      <div id="transcriptCard" class="transcript-card hidden">
+        <div class="label">What we heard</div>
+        <div id="transcriptText" class="text"></div>
+      </div>
+
+      <div id="confirmBanner" class="confirm-banner hidden">
+        ✅ <span id="confirmText">Report bhej diya, dhanyawad.</span>
+      </div>
+    </div>
+
+    <div class="lang-row">
+      <button class="lang-chip active" data-lang="hi-IN">हिंदी</button>
+      <button class="lang-chip" data-lang="en-IN">English</button>
+      <button class="lang-chip" data-lang="mr-IN">मराठी</button>
+      <button class="lang-chip" data-lang="te-IN">తెలుగు</button>
+    </div>
+  </div>
+
+  <script src="worker.js"></script>
+</body>
+</html>
