@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Awaaz Suraksha — 90s Video Demo Reel with Voice & Captions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --card-border: rgba(240, 180, 41, 0.2);
+    --accent: #f59e0b;
+    --accent-glow: rgba(245, 158, 11, 0.35);
+    --teal: #14b8a6;
+    --danger: #ef4444;
+    --text: #f0f6fc;
+    --text-muted: #8b949e;
+  }
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  /* Control bar */
+  .top-bar {
+    width: 100%;
+    max-width: 1200px;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(22, 27, 34, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    margin-bottom: 16px;
+    gap: 16px;
+  }
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 17px;
+    color: #fff;
+  }
+  .brand-dot {
+    width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .controls-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .btn {
+    padding: 10px 20px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #000;
+    box-shadow: 0 4px 14px var(--accent-glow);
+  }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-record {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+  }
+  .btn-record:hover { filter: brightness(1.1); }
+  .btn-secondary {
+    background: #21262d;
+    color: #c9d1d9;
+    border: 1px solid #30363d;
+  }
+  .timer-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 14px;
+    background: #000;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    color: var(--accent);
+  }
+
+  /* 16:9 Stage Area */
+  .stage-container {
+    width: 100%;
+    max-width: 1200px;
+    aspect-ratio: 16 / 9;
+    background: #090d13;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.85);
+  }
+
+  /* Progress Line */
+  .timeline-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    position: relative;
+    z-index: 20;
+  }
+  .timeline-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--accent));
+    transition: width 0.3s linear;
+  }
+
+  /* Scene Content Wrapper */
+  .scene-viewport {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    padding: 36px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .scene.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+
+  /* Scene 1: Problem */
+  .sec-tag {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .scene-title {
+    font-size: 34px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 24px;
+    color: #fff;
+  }
+  .scene-title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .problem-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 980px;
+  }
+  .p-card {
+    background: var(--card);
+    border: 1px solid #30363d;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: left;
+  }
+  .p-card-icon {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+  .p-card h4 {
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: #fff;
+  }
+  .p-card p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Scene 2: Live Worker Demo */
+  .worker-demo-wrap {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 36px;
+    align-items: center;
+    width: 100%;
+    max-width: 960px;
+  }
+  .phone-frame {
+    background: #020408;
+    border: 2px solid #30363d;
+    border-radius: 32px;
+    padding: 22px 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    text-align: center;
+  }
+  .phone-header {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+  .mic-button-big {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), #0d9488);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.6);
+  }
+  .mic-button-big.pulsing {
+    animation: mic-pulse 1.8s infinite;
+  }
+  @keyframes mic-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.7); }
+    70% { box-shadow: 0 0 0 22px rgba(20, 184, 166, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+  }
+  .worker-status {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .worker-transcript-box {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13.5px;
+    color: #e6edf3;
+    min-height: 54px;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+  .worker-confirmed-pill {
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #4ade80;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .flow-explainer h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .step-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .step-badge {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: #000;
+    font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    flex: none;
+  }
+
+  /* Scene 3: Dashboard View */
+  .dashboard-stage {
+    width: 100%;
+    max-width: 960px;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 16px;
+    padding: 22px;
+  }
+  .dash-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #21262d;
+  }
+  .dash-title {
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .recur-alert {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fbbf24;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .alert-cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .alert-card-ui {
+    background: #161b22;
+    border-left: 4px solid var(--accent);
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .alert-card-ui.critical { border-left: 4px solid var(--danger); }
+  .alert-card-ui.high { border-left: 4px solid var(--accent); }
+  .alert-card-ui.medium { border-left: 4px solid #eab308; }
+
+  /* Scene 4: Trust & Impact */
+  .impact-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    width: 100%;
+    max-width: 920px;
+  }
+  .impact-box {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+  }
+  .impact-num {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  /* Captions Subtitle Bar */
+  .caption-container {
+    width: 100%;
+    background: rgba(13, 17, 23, 0.95);
+    border-top: 1px solid rgba(245, 158, 11, 0.25);
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+    text-align: center;
+  }
+  .caption-text {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.4;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    transition: all 0.25s ease;
+  }
+  .caption-text em {
+    font-style: normal;
+    color: var(--accent);
+    background: rgba(245, 158, 11, 0.15);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="brand-logo">
+      <div class="brand-dot"></div>
+      Awaaz Suraksha — 90s Demo Reel with Voice & Captions
+    </div>
+    <div class="controls-group">
+      <div id="timerDisplay" class="timer-pill">00:00 / 01:36</div>
+      <button id="playBtn" class="btn btn-primary" onclick="startReel()">▶ Play Demo with Voice</button>
+      <button id="recordBtn" class="btn btn-record" onclick="recordAndPlay()">🔴 Record Tab to Video (.webm)</button>
+      <button class="btn btn-secondary" onclick="resetReel()">↺ Reset</button>
+    </div>
+  </div>
+
+  <div class="stage-container" id="videoStage">
+    <div class="timeline-bar">
+      <div class="timeline-fill" id="timelineFill"></div>
+    </div>
+
+    <div class="scene-viewport">
+      <!-- Scene 1: Problem -->
+      <div class="scene active" id="scene-1">
+        <div class="sec-tag">The Problem · Indian Industrial Sites</div>
+        <h2 class="scene-title">Hazards don't wait for a <em>form.</em></h2>
+        <div class="problem-cards">
+          <div class="p-card">
+            <div class="p-card-icon">🧤</div>
+            <h4>Hands are Gloved</h4>
+            <p>Holding heavy tools or wiring—typing is physically impossible on site.</p>
+          </div>
+          <div class="p-card">
+            <div class="p-card-icon">🔊</div>
+            <h4>The Site is Deafening</h4>
+            <p>Stopping work to navigate phone menus interrupts watched workflow.</p>
+          </div>
+          <div class="p-card">
+            <div class="p-card-icon">📖</div>
+            <h4>Forms Assume Literacy</h4>
+            <p>Complex dropdowns intimidate migrant workers with limited literacy.</p>
+          </div>
+          <div class="p-card">
+            <div class="p-card-icon">🛡️</div>
+            <h4>Fear of Retaliation</h4>
+            <p>Workers fear being blamed by supervisors if their name is attached.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 2: Live Worker Demo -->
+      <div class="scene" id="scene-2">
+        <div class="worker-demo-wrap">
+          <div class="phone-frame">
+            <div class="phone-header">SURAKSHA · WORKER APP</div>
+            <div class="mic-button-big pulsing" id="micElem">🎙️</div>
+            <div class="worker-status" id="workerStatus">Listening in Hindi / Hinglish...</div>
+            <div class="worker-transcript-box" id="transcriptElem">
+              "Crane ke paas pipe se paani leak ho raha hai."
+            </div>
+            <div class="worker-confirmed-pill" id="confirmPill" style="display:none;">
+              ✅ Spoken: "Report bhej diya, dhanyawad"
+            </div>
+          </div>
+          <div class="flow-explainer">
+            <div class="sec-tag">Voice-First Architecture</div>
+            <h3>1 Tap. 1 Sentence. Zero Typing.</h3>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-badge">1</div>
+                <div><strong>Natural Voice Speech Recognition:</strong> Handles code-switching, Hinglish, and heavy site background noise.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-badge">2</div>
+                <div><strong>Automatic Entity Extraction:</strong> Extracts Hazard Type (Leak), Zone (Crane Bay), and Severity (Medium).</div>
+              </div>
+              <div class="step-item">
+                <div class="step-badge">3</div>
+                <div><strong>Spoken Audio Feedback:</strong> Plays Hindi confirmation aloud—zero text to read for the worker.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 3: Safety Officer Dashboard -->
+      <div class="scene" id="scene-3">
+        <div class="dashboard-stage">
+          <div class="dash-top">
+            <div class="dash-title">
+              <span style="color:#22c55e;">●</span> Live Safety Officer Feed (Real-Time)
+            </div>
+            <span style="font-size:12px; color:var(--text-muted);">Site: Alpha Infra Plant #4</span>
+          </div>
+          <div class="recur-alert">
+            🔔 RECURRING HAZARD DETECTED: 2 reports near Crane Bay in the last hour
+          </div>
+          <div class="alert-cards-grid">
+            <div class="alert-card-ui high">
+              <div>
+                <strong>Water Leak / Slip Hazard</strong> · <span style="color:var(--text-muted);">Crane Bay</span>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">"Crane ke paas pipe se paani leak ho raha hai" · Anonymous Report</div>
+              </div>
+              <span style="background:rgba(245,158,11,0.2); color:var(--accent); font-size:11px; font-weight:800; padding:4px 8px; border-radius:4px;">HIGH SEVERITY</span>
+            </div>
+            <div class="alert-card-ui critical">
+              <div>
+                <strong>Electrical Spark / Short Circuit</strong> · <span style="color:var(--text-muted);">Workshop Section B</span>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">"Workshop mein machine se spark nikal raha hai" · Anonymous Report</div>
+              </div>
+              <span style="background:rgba(239,68,68,0.2); color:var(--danger); font-size:11px; font-weight:800; padding:4px 8px; border-radius:4px;">CRITICAL</span>
+            </div>
+            <div class="alert-card-ui medium">
+              <div>
+                <strong>Missing Guardrail / Fall Risk</strong> · <span style="color:var(--text-muted);">Scaffold East Wing</span>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">"Scaffold ki railing nahi hai" · Anonymous Report</div>
+              </div>
+              <span style="background:rgba(234,179,8,0.2); color:#eab308; font-size:11px; font-weight:800; padding:4px 8px; border-radius:4px;">MEDIUM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 4: Trust & Impact -->
+      <div class="scene" id="scene-4">
+        <div class="sec-tag">Trust & Scaled Impact</div>
+        <h2 class="scene-title">Protecting Bharat's <em>70 Million+</em> Workers</h2>
+        <div class="impact-row">
+          <div class="impact-box">
+            <div class="impact-num">0</div>
+            <h4>Names Ever Attached</h4>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">True anonymity is why workers feel safe reporting without fear.</p>
+          </div>
+          <div class="impact-box">
+            <div class="impact-num">+25%</div>
+            <h4>Near-Miss Reporting</h4>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Target rise in reported near-misses in month one of site deployment.</p>
+          </div>
+          <div class="impact-box">
+            <div class="impact-num">-12%</div>
+            <h4>Drop in Injuries</h4>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Target reduction in recordable injuries within six months.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Synchronized Subtitle / Captions -->
+    <div class="caption-container">
+      <div class="caption-text" id="captionText">
+        Press <em>"Play Demo with Voice"</em> to watch the 90-second demo reel.
+      </div>
+    </div>
+  </div>
+
+<script>
+const SCRIPT_TIMELINE = [
+  { t: 0,  scene: 1, text: "Every day across India's construction sites and factory floors, workers spot hazards.", voice: "Every day across India's construction sites and factory floors, workers spot hazards." },
+  { t: 5,  scene: 1, text: "A frayed cable, an oil leak, or an unguarded scaffold edge.", voice: "A frayed cable, an oil leak, or an unguarded scaffold edge." },
+  { t: 9,  scene: 1, text: "Yet nearly <em>ninety percent</em> of near-misses go unreported. Why?", voice: "Yet nearly ninety percent of near-misses go unreported. Why?" },
+  { t: 14, scene: 1, text: "Workers' hands are gloved, the site is deafening, forms assume literacy,", voice: "Workers' hands are gloved, the site is deafening, forms assume literacy," },
+  { t: 19, scene: 1, text: "and workers fear being blamed or penalized by supervisors.", voice: "and workers fear being blamed or penalized by supervisors." },
+  { t: 23, scene: 2, text: "This is <em>Awaaz Suraksha</em>: voice-first hazard reporting for Bharat.", voice: "This is Awaaz Suraksha: voice-first hazard reporting for Bharat." },
+  { t: 28, scene: 2, text: "No login, no complex dropdowns, and <em>zero typing</em> required.", voice: "No login, no complex dropdowns, and zero typing required." },
+  { t: 33, scene: 2, text: "The worker simply taps the microphone and speaks naturally.", voice: "The worker simply taps the microphone and speaks naturally." },
+  { t: 37, scene: 2, text: '"Crane ke paas pipe se paani leak ho raha hai."', voice: "Crane ke paas pipe se paani leak ho raha hai.", lang: "hi-IN" },
+  { t: 42, scene: 2, text: "The system instantly extracts the <em>Hazard Type</em>, <em>Zone</em>, and <em>Urgency</em>.", voice: "The system instantly extracts the Hazard Type, Zone, and Urgency." },
+  { t: 48, scene: 2, action: "confirm", text: 'Confirmation is spoken aloud back in Hindi: <em>"Report bhej diya, dhanyawad."</em>', voice: "Report bhej diya, dhanyawad.", lang: "hi-IN" },
+  { t: 54, scene: 2, text: "There is <em>zero text</em> for the worker to read.", voice: "There is zero text for the worker to read." },
+  { t: 58, scene: 3, text: "Simultaneously, the safety officer's live dashboard lights up in real time.", voice: "Simultaneously, the safety officer's live dashboard lights up in real time." },
+  { t: 64, scene: 3, text: "Alerts are automatically triaged into Critical, High, or Medium severity.", voice: "Alerts are automatically triaged into Critical, High, or Medium severity." },
+  { t: 70, scene: 3, text: "When repeated issues occur in one zone, it flags a <em>recurring hazard</em> automatically.", voice: "When repeated issues occur in one zone, it flags a recurring hazard automatically." },
+  { t: 77, scene: 4, text: "Crucially, trust is built in: <em>no worker name</em> is ever attached or stored.", voice: "Crucially, trust is built in: no worker name is ever attached or stored." },
+  { t: 83, scene: 4, text: "Officers see only what and where—never who reported it.", voice: "Officers see only what and where—never who reported it." },
+  { t: 88, scene: 4, text: "Designed for over <em>70 million</em> migrant and industrial workers across India,", voice: "Designed for over 70 million migrant and industrial workers across India," },
+  { t: 92, scene: 4, text: "Awaaz Suraksha transforms quiet near-misses into proactive safety.", voice: "Awaaz Suraksha transforms quiet near-misses into proactive safety." },
+  { t: 96, scene: 4, text: "<em>Awaaz Suraksha</em>. Because safety begins with a voice.", voice: "Awaaz Suraksha. Because safety begins with a voice." }
+];
+
+const TOTAL_DURATION = 100; // seconds
+let currentTime = 0;
+let isPlaying = false;
+let ticker = null;
+let mediaRecorder = null;
+let recordedChunks = [];
+
+function switchScene(sceneNum) {
+  document.querySelectorAll(".scene").forEach(s => s.classList.remove("active"));
+  const target = document.getElementById(`scene-${sceneNum}`);
+  if(target) target.classList.add("active");
+}
+
+function speakVoice(text, lang="en-US") {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = 1.0;
+  utter.pitch = 1.0;
+  utter.lang = lang;
+  window.speechSynthesis.speak(utter);
+}
+
+function updateFrame(sec) {
+  currentTime = sec;
+  const pct = Math.min(100, (sec / TOTAL_DURATION) * 100);
+  document.getElementById("timelineFill").style.width = pct + "%";
+
+  const mins = Math.floor(sec / 60);
+  const secs = sec % 60;
+  document.getElementById("timerDisplay").innerText = 
+    `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')} / 01:36`;
+
+  const item = SCRIPT_TIMELINE.slice().reverse().find(s => s.t <= sec);
+  if(item) {
+    switchScene(item.scene);
+    document.getElementById("captionText").innerHTML = item.text;
+    
+    if (item.action === "confirm") {
+      document.getElementById("confirmPill").style.display = "flex";
+    }
+
+    if (item.t === sec && item.voice) {
+      speakVoice(item.voice, item.lang || "en-US");
+    }
+  }
+
+  if (sec >= TOTAL_DURATION) {
+    stopReel();
+  }
+}
+
+function startReel() {
+  if (isPlaying) return;
+  isPlaying = true;
+  document.getElementById("playBtn").innerText = "❚❚ Paused";
+  ticker = setInterval(() => {
+    updateFrame(currentTime + 1);
+  }, 1000);
+  updateFrame(currentTime);
+}
+
+function stopReel() {
+  isPlaying = false;
+  clearInterval(ticker);
+  document.getElementById("playBtn").innerText = "▶ Play Demo with Voice";
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  if (mediaRecorder && mediaRecorder.state === "recording") {
+    mediaRecorder.stop();
+  }
+}
+
+function resetReel() {
+  stopReel();
+  currentTime = 0;
+  document.getElementById("confirmPill").style.display = "none";
+  updateFrame(0);
+  document.getElementById("captionText").innerHTML = 'Press <em>"Play Demo with Voice"</em> to watch the 90-second demo reel.';
+}
+
+async function recordAndPlay() {
+  resetReel();
+  try {
+    const stream = await navigator.mediaDevices.getDisplayMedia({
+      video: { displaySurface: "browser" },
+      audio: true
+    });
+    
+    recordedChunks = [];
+    mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9,opus' });
+    
+    mediaRecorder.ondataavailable = (e) => {
+      if (e.data.size > 0) recordedChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(recordedChunks, { type: "video/webm" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "awaaz-suraksha-demo.webm";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      alert("Demo video recording saved as awaaz-suraksha-demo.webm!");
+    };
+
+    mediaRecorder.start();
+    startReel();
+  } catch (err) {
+    alert("Screen recording capture note: If your browser does not support tab capture, simply press Windows Key + Alt + R on your keyboard to record this tab with audio directly!");
+    startReel();
+  }
+}
+</script>
+</body>
+</html>

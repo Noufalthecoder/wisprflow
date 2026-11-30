@@ -1,0 +1,83 @@
+1
+00:00:01,000 --> 00:00:05,000
+Every day across India's construction sites and factory floors, workers spot hazards.
+
+2
+00:00:05,200 --> 00:00:09,000
+A frayed cable, an oil leak, or an unguarded scaffold edge.
+
+3
+00:00:09,200 --> 00:00:13,800
+Yet nearly ninety percent of near-misses go unreported. Why?
+
+4
+00:00:14,000 --> 00:00:18,500
+Workers' hands are gloved, the site is deafening, forms assume literacy,
+
+5
+00:00:18,700 --> 00:00:22,800
+and workers fear being blamed or penalized by supervisors.
+
+6
+00:00:23,200 --> 00:00:27,500
+This is Awaaz Suraksha: voice-first hazard reporting for Bharat.
+
+7
+00:00:28,000 --> 00:00:32,000
+No login, no complex dropdowns, and zero typing required.
+
+8
+00:00:32,500 --> 00:00:35,500
+The worker simply taps the microphone and speaks naturally.
+
+9
+00:00:36,000 --> 00:00:40,500
+"Crane ke paas pipe se paani leak ho raha hai."
+
+10
+00:00:41,000 --> 00:00:45,000
+The system instantly extracts the hazard type, zone, and urgency.
+
+11
+00:00:45,500 --> 00:00:48,800
+And if a zone is missing, it asks one single clarifying question.
+
+12
+00:00:49,200 --> 00:00:53,800
+Confirmation is spoken aloud back to the worker in Hindi: "Report bhej diya, dhanyawad."
+
+13
+00:00:54,200 --> 00:00:57,500
+There is zero text for the worker to read.
+
+14
+00:00:58,000 --> 00:01:02,500
+Simultaneously, the safety officer's live dashboard lights up in real time.
+
+15
+00:01:03,000 --> 00:01:07,000
+Alerts are triaged into Critical, High, or Medium severity with zone mapping.
+
+16
+00:01:07,500 --> 00:01:12,200
+When repeated issues occur in one zone, it flags a recurring hazard automatically.
+
+17
+00:01:12,800 --> 00:01:17,200
+Crucially, trust is built in: no worker name or voice recording is ever saved.
+
+18
+00:01:17,800 --> 00:01:22,000
+Officers see only the hazard and location—never who reported it.
+
+19
+00:01:22,500 --> 00:01:26,800
+Designed for over seventy million migrant and blue-collar workers,
+
+20
+00:01:27,000 --> 00:01:31,500
+Awaaz Suraksha transforms quiet near-misses into proactive safety.
+
+21
+00:01:32,000 --> 00:01:36,500
+Awaaz Suraksha. Because safety begins with a voice.
